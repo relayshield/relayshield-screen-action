@@ -1,0 +1,37 @@
+name: "RelayShield Screen"
+description: "Screen an MCP server, URL, wallet, or email against RelayShield live threat intel. Fails the step when the verdict is bad."
+author: "RelayShield"
+branding:
+  icon: "shield"
+  color: "blue"
+inputs:
+  target:
+    description: "MCP server URL, URL, wallet address, or email address to screen."
+    required: true
+  type:
+    description: "auto, mcp-server, url, wallet, or email."
+    required: false
+    default: "auto"
+  endpoint:
+    description: "RelayShield MCP endpoint. Default is the keyless free server."
+    required: false
+    default: "https://relayshieldadmin-relayshield-free-mcp.hf.space/mcp"
+  token:
+    description: "Optional token for a hosted tenant proxy. Leave empty for the free server."
+    required: false
+    default: ""
+  timeout:
+    description: "Seconds to wait for the endpoint."
+    required: false
+    default: "60"
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with: {python-version: "3.12"}
+    - shell: bash
+      run: pip install relayshield-screen
+    - shell: bash
+      env:
+        RELAYSHIELD_TOKEN: ${{ inputs.token }}
+      run: relayshield-screen "${{ inputs.target }}" --type "${{ inputs.type }}" --endpoint "${{ inputs.endpoint }}" --timeout "${{ inputs.timeout }}"

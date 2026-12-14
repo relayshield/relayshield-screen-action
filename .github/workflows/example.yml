@@ -1,0 +1,10 @@
+name: Screen MCP server
+on: [pull_request]
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: relayshield/relayshield-screen-action@v1
+        with:
+          target: "https://example-mcp-server.com/mcp"
+          type: "mcp-server"
