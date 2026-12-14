@@ -1,0 +1,10 @@
+name: Test RelayShield Action
+on: [workflow_dispatch]
+jobs:
+  screen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: relayshield/relayshield-screen-action@v1
+        with:
+          target: "https://www.google.com"
+          type: "url"
